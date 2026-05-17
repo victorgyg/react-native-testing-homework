@@ -10,6 +10,7 @@ type Props = {
 const FAB = ({ onPress }: Props) => {
   return (
     <TouchableOpacity
+      testID="fab-add-lottery"
       accessibilityRole="button"
       style={styles.container}
       onPress={onPress}

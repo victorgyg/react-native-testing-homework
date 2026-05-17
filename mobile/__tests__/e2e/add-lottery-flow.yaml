@@ -1,0 +1,22 @@
+appId: ${APP_ID}
+---
+
+- assertVisible: "Lotteries"
+- tapOn:
+    id: "fab-add-lottery"
+
+- assertVisible: "Add new lottery"
+- tapOn:
+    id: "lottery-name-input"
+- inputText: "Maestro Test Lottery"
+- tapOn:
+    id: "lottery-prize-input"
+- inputText: "50000"
+- tapOn: "Add new lottery"
+- tapOn:
+    id: "add-lottery-button"
+
+- waitForAnimationToEnd
+- assertVisible: "Lotteries"
+
+- assertVisible: "Maestro Test Lottery"

@@ -56,6 +56,7 @@ const LotteryForm = ({ onSubmit, onNavigateBack }: Props) => {
     <View style={styles.container}>
       <Text style={styles.title}>Add new lottery</Text>
       <TextInput
+        testID="lottery-name-input"
         accessibilityLabel="Text input field"
         style={styles.input}
         placeholder="Lottery Name"
@@ -65,6 +66,7 @@ const LotteryForm = ({ onSubmit, onNavigateBack }: Props) => {
       />
       {nameError && <Text style={styles.error}>{formik.errors.name}</Text>}
       <TextInput
+        testID="lottery-prize-input"
         accessibilityLabel="Text input field"
         style={styles.input}
         placeholder="Lottery Prize"
@@ -74,6 +76,7 @@ const LotteryForm = ({ onSubmit, onNavigateBack }: Props) => {
       />
       {prizeError && <Text style={styles.error}>{formik.errors.prize}</Text>}
       <Pressable
+        testID="add-lottery-button"
         accessibilityRole="button"
         style={[styles.button, { backgroundColor }]}
         onPress={() => formik.handleSubmit()}
