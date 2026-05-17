@@ -1,0 +1,5 @@
+// Mock environment variables
+jest.mock('@env', () => ({
+  API_URL_IOS: 'http://localhost:3000',
+  API_URL_ANDROID: 'http://10.0.2.2:3000',
+}), { virtual: true });
