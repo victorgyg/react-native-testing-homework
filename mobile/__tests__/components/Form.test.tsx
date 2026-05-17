@@ -139,4 +139,50 @@ describe('Form', () => {
 
     expect(getByText('error')).toBeTruthy();
   });
+
+  describe('Snapshot Tests', () => {
+    it('should match snapshot in initial state', () => {
+      const { toJSON } = render(
+        <Form onSubmit={mockOnSubmit} onNavigateBack={mockOnNavigateBack} />
+      );
+      expect(toJSON()).toMatchSnapshot();
+    });
+
+    it('should match snapshot with validation errors', async () => {
+      const { toJSON, getByPlaceholderText, getByRole } = render(
+        <Form onSubmit={mockOnSubmit} onNavigateBack={mockOnNavigateBack} />
+      );
+
+      const nameInput = getByPlaceholderText('Lottery Name');
+      const prizeInput = getByPlaceholderText('Lottery Prize');
+
+      await act(async () => {
+        fireEvent.changeText(nameInput, 'abc');
+        fireEvent.changeText(prizeInput, 'ab');
+      });
+
+      await waitFor(() => {
+        const button = getByRole('button');
+        expect(button.props.accessibilityState.disabled).toBe(true);
+      });
+
+      expect(toJSON()).toMatchSnapshot();
+    });
+
+    it('should match snapshot in loading state', async () => {
+      (useNewLottery as jest.Mock).mockReturnValue({
+        error: undefined,
+        loading: true,
+        createNewLottery: mockCreateNewLottery,
+      });
+
+      const { toJSON } = render(
+        <Form onSubmit={mockOnSubmit} onNavigateBack={mockOnNavigateBack} />
+      );
+
+      await waitFor(() => {
+        expect(toJSON()).toMatchSnapshot();
+      });
+    });
+  });
 });

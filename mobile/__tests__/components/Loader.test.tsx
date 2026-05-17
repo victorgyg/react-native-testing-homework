@@ -19,4 +19,11 @@ describe('Loader', () => {
     expect(activityIndicator.props.size).toBe('large');
     expect(activityIndicator.props.color).toBe('#1976d2');
   });
+
+  describe('Snapshot Tests', () => {
+    it('should match snapshot', () => {
+      const { toJSON } = render(<Loader />);
+      expect(toJSON()).toMatchSnapshot();
+    });
+  });
 });

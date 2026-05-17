@@ -1,0 +1,67 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`SearchInput Snapshot Tests should match snapshot with empty value 1`] = `
+<View
+  style={
+    {
+      "alignItems": "center",
+      "backgroundColor": "#fff",
+      "borderColor": "#CCCCCC",
+      "borderRadius": 4,
+      "borderWidth": 1,
+      "flexDirection": "row",
+      "marginVertical": 24,
+      "paddingHorizontal": 23,
+      "width": 300,
+    }
+  }
+>
+  <TextInput
+    accessibilityLabel="Text input field"
+    onChangeText={[Function]}
+    placeholder="Filter lotteries"
+    style={
+      {
+        "flex": 1,
+        "fontSize": 16,
+        "height": 40,
+        "paddingRight": 10,
+      }
+    }
+    value=""
+  />
+</View>
+`;
+
+exports[`SearchInput Snapshot Tests should match snapshot with search value 1`] = `
+<View
+  style={
+    {
+      "alignItems": "center",
+      "backgroundColor": "#fff",
+      "borderColor": "#CCCCCC",
+      "borderRadius": 4,
+      "borderWidth": 1,
+      "flexDirection": "row",
+      "marginVertical": 24,
+      "paddingHorizontal": 23,
+      "width": 300,
+    }
+  }
+>
+  <TextInput
+    accessibilityLabel="Text input field"
+    onChangeText={[Function]}
+    placeholder="Filter lotteries"
+    style={
+      {
+        "flex": 1,
+        "fontSize": 16,
+        "height": 40,
+        "paddingRight": 10,
+      }
+    }
+    value="Mega Prize"
+  />
+</View>
+`;
