@@ -29,4 +29,11 @@ describe('FAB', () => {
     expect(icon.props.size).toBe(30);
     expect(icon.props.color).toBe('#FFF');
   });
+
+  describe('Snapshot Tests', () => {
+    it('should match snapshot', () => {
+      const { toJSON } = render(<FAB onPress={() => {}} />);
+      expect(toJSON()).toMatchSnapshot();
+    });
+  });
 });

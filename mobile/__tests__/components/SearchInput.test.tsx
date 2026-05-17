@@ -43,4 +43,20 @@ describe('SearchInput', () => {
     expect(icon.props.name).toBe('search');
     expect(icon.props.size).toBe(16);
   });
+
+  describe('Snapshot Tests', () => {
+    it('should match snapshot with empty value', () => {
+      const { toJSON } = render(
+        <SearchInput value="" onSearch={() => {}} />
+      );
+      expect(toJSON()).toMatchSnapshot();
+    });
+
+    it('should match snapshot with search value', () => {
+      const { toJSON } = render(
+        <SearchInput value="Mega Prize" onSearch={() => {}} />
+      );
+      expect(toJSON()).toMatchSnapshot();
+    });
+  });
 });
